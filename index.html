@@ -330,6 +330,13 @@
     .screenshot-caption p{color:var(--muted); margin:0}
 
     .habit-example{background:var(--surface)}
+    #mac .split{align-items:center}
+    .mac-preview{margin:0;background:linear-gradient(135deg,#b7e7df,#819ec4);border-radius:16px;overflow:hidden}
+    .mac-bar{display:flex;align-items:center;gap:12px;padding:3px 14px;background:#ffffffad;font:13px system-ui}
+    .mac-bar svg{margin-left:auto;background:#ffffffad;border-radius:5px;padding:4px;width:26px;height:26px}
+    .mac-panel{position:relative;margin:12px 5% 7%}
+    .mac-panel::before{content:"";position:absolute;right:calc(72px - 5%);top:-8px;border:9px solid transparent;border-top:0;border-bottom-color:white}
+    .mac-panel img{display:block;width:100%;border-radius:10px;box-shadow:0 10px 24px #16264547}
     .habit-example .split{align-items:center}
     .habit-example figure{margin:0; min-width:0}
     .habit-example img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px}
@@ -694,7 +701,7 @@
             <a class="btn" href="https://chromewebstore.google.com/detail/yearmap/mhjlipallhabmljhgibfiadncacficao?utm_source=yearmap_site&utm_medium=landing_page&utm_campaign=website_cta" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
             <a class="btn secondary" data-analytics-event="sample_calendar_cta_clicked" data-analytics-location="hero" href="/sample/">View sample calendar</a>
           </div>
-          <p class="hero-note">Free · No account required. For Chrome on a computer. Opens in your new tab, or from the extension icon.</p>
+          <p class="hero-note">Free · No account required. For Chrome on a computer. Opens in your new tab, or from the extension icon. <a href="#mac"><u>Prefer the Mac menu bar?</u></a></p>
           <p class="sample-note">The sample is read-only. Install YearMap to make your own plans.</p>
           <blockquote class="hero-proof">“Being able to see both at once on one screen is the thing I didn't know I needed.”<cite>Priya R., on work travel and school breaks</cite></blockquote>
         </div>
@@ -753,6 +760,32 @@
             <p>Copy a read-only link when someone needs to see the plan, or export ranges as tidy all-day ICS events for another calendar app.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="mac" aria-labelledby="mac-title" data-analytics-section="mac">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">YearMap for Mac · Concept preview</p>
+          <h2 id="mac-title">Your year in the menu bar.</h2>
+          <p class="section-intro">Check a trip against school breaks while you’re writing an email. We’re planning a Mac app that puts all twelve months one click away, wherever you’re working. Keep your new tab just the way you like it.</p>
+          <p><strong>Planned price of $8.99</strong> · One-time purchase</p>
+          <a class="btn" data-analytics-event="mac_waitlist_email_clicked" href="mailto:support@yearmap.app?subject=YearMap%20for%20Mac%20waitlist&amp;body=Please%20email%20me%20when%20YearMap%20for%20Mac%20launches.">Join the Mac waitlist by email</a>
+          <p class="hero-note">Send the draft to join, or email support@yearmap.app with the subject “YearMap for Mac waitlist”. We’ll email you at launch.</p>
+        </div>
+        <figure class="mac-preview">
+          <div class="mac-bar" aria-hidden="true">
+            <strong>Finder</strong> File Edit View
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="2" y="4" width="16" height="14" rx="2"/>
+              <path d="M6 2v5m8-5v5M2 9h16M6 13h3m2 0h3"/>
+            </svg>
+            9:41 AM
+          </div>
+          <div class="mac-panel">
+            <img src="/assets/yearmap_full.png" alt="Concept showing the full YearMap calendar in a panel below the Mac menu bar calendar icon" loading="lazy">
+          </div>
+        </figure>
       </div>
     </section>
 
