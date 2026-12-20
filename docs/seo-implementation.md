@@ -1,6 +1,6 @@
 # YearMap SEO memo implementation
 
-This checklist tracks the December 20, 2026 strategy memo. Phase 1 changes are local and ready for review. Record the release date when they go live.
+This checklist tracks the December 20, 2026 strategy memo. Phase 1 was pushed to `main` in `6ee8c43`. Phase 2 is implemented locally. Record the live release dates for Search Console comparisons.
 
 ## Phase 1
 
@@ -23,9 +23,34 @@ The site has no configured lint or build command. All 17 tests passed with `node
 
 Local HTTP checks in headless Chrome at 1440 × 900 and 390 × 844 covered CTA visibility, horizontal overflow, hero images, FAQ expansion, JSON-LD parsing and FAQ parity, the waitlist destination, and the read-only sample viewer. No local runtime errors were observed. Analytics delivery was blocked in Chrome during the preview and verified with provider stubs in the test suite.
 
+## Phase 2
+
+- [x] Build `/mac/` with the existing menu-bar concept preview, Chrome comparison, local data and privacy notes, and five visible FAQs.
+- [x] Show the 7-day free trial and one-time purchase terms. The $4.99 launch price applies for the first 30 days after launch, then the price is $7.99. The app is presented as upcoming. The FAQ leaves compatibility, beta timing, and licensing details open until confirmed.
+- [x] Add a self-referencing canonical, matching `og:url`, and a sitemap entry. Publish a dedicated `SoftwareApplication` entity for the Mac app with the planned prices, and match its `FAQPage` markup to the visible questions and answers.
+- [x] Route the homepage, vacation planner, and project planner Mac CTAs to `/mac/`. Both waitlist buttons on the Mac page open the existing Tally form.
+
+### Mac CTA analytics
+
+All five links send `mac_waitlist_form_clicked` to PostHog and GA. Incoming links retain their existing `link_location` values and use `is_external=false`. Outbound clicks to Tally have `is_external=true`.
+
+| Source | Destination | `link_location` |
+| --- | --- | --- |
+| `/` | `/mac/` | `mac` |
+| `/vacation-planner/` | `/mac/` | `vacation-mac-waitlist` |
+| `/project-planner/` | `/mac/` | `project-mac-waitlist` |
+| `/mac/` hero | Tally | `mac-hero` |
+| `/mac/` closing CTA | Tally | `mac-footer` |
+
+Filter the existing event to `is_external=true` for waitlist form clicks. Use the two Mac page locations to isolate clicks from the new page. Count submitted signups in Tally.
+
+### Verification
+
+All 18 tests passed with `node --test`, including both providers’ event names, destinations, and location properties. `git diff --check` passed. Local HTTP checks in headless Chrome at 1440 × 900 and 390 × 844 followed all three incoming CTAs, confirmed first-viewport waitlist visibility and both Tally URLs, and checked preview loading, comparison width, navigation, FAQ expansion, and structured data. No local runtime errors were observed.
+
 ## Pending memo items
 
-- [ ] Phase 2. Publish the dedicated `/mac/` waitlist page, switch the homepage and both planner CTAs to it, and keep the existing Tally form as the signup destination. Add the comparison, pricing, feature details, and visible FAQs on the Mac page before adding corresponding structured data.
+- [ ] Publish Phase 2 and verify the live `/mac/` route and sitemap.
 - [ ] Phase 3. Publish the 2027 stargazing article and the Mac and Chrome year-view app comparison.
 - [ ] Phase 4. Publish the PTO and school-break planning, sidebar day totals, and local-first articles. The memo also proposes an ICS export tutorial.
 - [ ] Phase 5. Review Search Console at 30, 60, and 90 days after release. Use the memo’s reported vacation baseline of 3 clicks / 492 impressions (0.61% CTR, 16.52 average position) and project baseline of 2 clicks / 205 impressions (0.98% CTR, 7.54 average position) as pre-release reference points. Track non-branded clicks, impressions, CTR, and average position, plus store clicks and Mac waitlist signups once the relevant paths are live.

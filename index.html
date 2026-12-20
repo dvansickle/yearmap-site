@@ -39,6 +39,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="/assets/mac-preview.css">
+
   <style>
     :root{
       --bg:#ffffff;
@@ -331,12 +333,6 @@
 
     .habit-example{background:var(--surface)}
     #mac .split{align-items:center}
-    .mac-preview{margin:0;background:linear-gradient(135deg,#b7e7df,#819ec4);border-radius:16px;overflow:hidden}
-    .mac-bar{display:flex;align-items:center;gap:12px;padding:3px 14px;background:#ffffffad;font:13px system-ui}
-    .mac-bar svg{margin-left:auto;background:#ffffffad;border-radius:5px;padding:4px;width:26px;height:26px}
-    .mac-panel{position:relative;margin:12px 5% 7%}
-    .mac-panel::before{content:"";position:absolute;right:calc(72px - 5%);top:-8px;border:9px solid transparent;border-top:0;border-bottom-color:white}
-    .mac-panel img{display:block;width:100%;border-radius:10px;box-shadow:0 10px 24px #16264547}
     .habit-example .split{align-items:center}
     .habit-example figure{margin:0; min-width:0}
     .habit-example img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px}
@@ -773,8 +769,7 @@
           <h2 id="mac-title">Your year in the menu bar.</h2>
           <p class="section-intro">We’re building a Mac app that puts all twelve months one click away, so you can check a trip against school breaks right from the menu bar.</p>
           <p><strong>7-day free trial</strong> · One-time purchase<br>$4.99 for the first 30 days after launch, then $7.99.</p>
-          <a class="btn" data-analytics-event="mac_waitlist_form_clicked" href="https://tally.so/r/Ge1yWQ" target="_blank" rel="noopener noreferrer">Join the waitlist</a>
-          <p class="hero-note">We’ll email you at launch. You can also opt in to beta testing on the Tally form.</p>
+          <a class="btn" href="/mac/" data-analytics-event="mac_waitlist_form_clicked" data-analytics-location="mac">Explore YearMap for Mac</a>
         </div>
         <figure class="mac-preview">
           <div class="mac-bar" aria-hidden="true">
