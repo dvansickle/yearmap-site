@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Read-only 2027 stargazing calendar | YearMap</title>
+  <link rel="stylesheet" href="/assets/articles.css">
+</head>
+<body>
+  <main class="article-wrap">
+    <h1>2027 stargazing calendar</h1>
+    <p>Opening the read-only calendar. Dates use UTC, and visibility depends on your location.</p>
+    <p><a id="open-example" href="/2027-stargazing-calendar/">Back to the stargazing guide</a></p>
+    <noscript><p>Enable JavaScript to open the read-only calendar, or use the dates in the guide.</p></noscript>
+  </main>
+  <script src="/2027-stargazing-calendar/example/snapshot.js"></script>
+  <script>
+    const exampleUrl = window.YearMapStargazingExample.createPath();
+    const exampleLink = document.getElementById('open-example');
+    exampleLink.href = exampleUrl;
+    exampleLink.textContent = 'Open the read-only stargazing calendar';
+    window.location.replace(exampleUrl);
+  </script>
+</body>
+</html>

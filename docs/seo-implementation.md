@@ -51,8 +51,27 @@ All 18 tests passed with `node --test`, including both providers’ event names,
 - [x] Verify the live Mac page and sitemap after deployment. Both returned HTTP 200, and the sitemap contained one `https://yearmap.app/mac/` entry.
 - [x] Verify live collection requests. The GA4 collector returned HTTP 204 and the PostHog collector returned HTTP 200 for `mac_waitlist_form_clicked` with `is_external=true` and `link_location=mac-hero`. The providers were tested in separate browser runs with GA4 collection blocked on the PostHog retry.
 
+## Phase 3
+
+- [x] Create `/2027-stargazing-calendar/` with eight selected meteor shower peaks, all 2027 full and new moon dates, and a clear note about converting UTC to a local observing night. Sources are the [International Meteor Organization’s 2027 forecast](https://www.imo.net/files/meteor-shower/cal2027.pdf) and the [U.S. Naval Observatory’s lunar phase table](https://aa.usno.navy.mil/calculated/moon/phases?date=2027-01-01&format=p&nump=50&submit=Get+Data).
+- [x] Add a read-only 2027 example reached through `/2027-stargazing-calendar/example/`. It opens the existing viewer with the version-1 snapshot format. The noindex launcher has no analytics scripts. The article uses a screenshot of the actual example.
+- [x] Create `/year-view-calendar-apps/` with a documented comparison of Google Calendar, Apple Calendar, Fantastical, popCalendar, Dato, Itsycal, and YearMap. The guide identifies the Chrome extension as available and the Mac app as upcoming.
+- [x] Add both public articles to the sitemap with self-referencing canonicals and matching `og:url` values. The homepage links to stargazing near the featured calendar and to the app comparison in the footer. The articles link to each other and to the YearMap homepage and Mac page.
+
+### Article CTA analytics and verification
+
+| Source | Destination | Event | `link_location` |
+| --- | --- | --- | --- |
+| Stargazing hero and closing CTA | Read-only example | `sample_calendar_cta_clicked` | `stargazing-hero`, `stargazing-footer` |
+| Stargazing closing CTA | `/mac/` | `mac_waitlist_form_clicked` | `stargazing-mac` |
+| App comparison | Chrome Web Store | `chrome_store_cta_clicked` | `year-view-chrome` |
+| App comparison | `/mac/` | `mac_waitlist_form_clicked` | `year-view-mac` |
+
+The store CTA uses `utm_campaign=year_view_calendar_apps`. The two Mac CTAs are internal clicks with `is_external=false`. The sample launcher keeps the calendar fragment out of the article’s analytics payloads. The viewer records the sample view with `source=stargazing-2027` in the URL query.
+
+All 20 tests passed with `node --test`, and `git diff --check` passed. Local HTTP checks in headless Chrome at 1440 × 900 and 390 × 844 covered homepage discovery, tables and images, section navigation, the Chrome Store destination, Mac CTA navigation, and both stargazing CTAs into the read-only viewer.
+
 ## Pending memo items
 
-- [ ] Phase 3. Publish the 2027 stargazing article and the Mac and Chrome year-view app comparison.
 - [ ] Phase 4. Publish the PTO and school-break planning, sidebar day totals, and local-first articles. The memo also proposes an ICS export tutorial.
 - [ ] Phase 5. Review Search Console at 30, 60, and 90 days after release. Use the memo’s reported vacation baseline of 3 clicks / 492 impressions (0.61% CTR, 16.52 average position) and project baseline of 2 clicks / 205 impressions (0.98% CTR, 7.54 average position) as pre-release reference points. Track non-branded clicks, impressions, CTR, and average position, plus store clicks and Mac waitlist signups once the relevant paths are live.
