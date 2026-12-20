@@ -48,7 +48,14 @@ test('article destinations, metadata, and conversion events use the existing ana
   const stargazing = '/2027-stargazing-calendar/';
   const comparison = '/year-view-calendar-apps/';
   const sitemap = read('sitemap.xml');
-  const homepage = read('index.html');
+  const sample = (destination, location) => ['sample_calendar_cta_clicked', destination, location, false];
+  const mac = location => ['mac_waitlist_form_clicked', '/mac/', location, false];
+  const store = (campaign, location) => [
+    'chrome_store_cta_clicked',
+    new RegExp(`^https://chromewebstore\\.google\\.com/.*[?&]utm_campaign=${campaign}$`),
+    location,
+    true,
+  ];
   const cases = [
     [stargazing, [
       ['sample_calendar_cta_clicked', stargazing + 'example/', 'stargazing-hero', false],
@@ -59,11 +66,34 @@ test('article destinations, metadata, and conversion events use the existing ana
       ['chrome_store_cta_clicked', /^https:\/\/chromewebstore\.google\.com\/.*[?&]utm_campaign=year_view_calendar_apps$/, 'year-view-chrome', true],
       ['mac_waitlist_form_clicked', '/mac/', 'year-view-mac', false],
     ]],
+    ['/2027-pto-planner/', [
+      sample('/vacation-planner/example/', 'pto-final'),
+      store('pto_2027', 'pto-final'),
+      mac('pto-mac'),
+    ]],
+    ['/apple-calendar-year-view/', [
+      sample('/vacation-planner/example/', 'apple-year-example'),
+      sample('/vacation-planner/example/', 'apple-year-caption'),
+      store('apple_calendar_guide', 'apple-year-chrome'),
+      sample('/sample/', 'apple-year-final'),
+      mac('apple-year-final'),
+    ]],
+    ['/calendar-day-totals/', [
+      sample('/project-planner/example/', 'day-totals-hero'),
+      sample('/project-planner/example/?plan=revised', 'day-totals-revised'),
+      store('calendar_day_totals', 'day-totals-chrome'),
+      mac('day-totals-mac'),
+    ], 'year-view-calendar-apps/index.html'],
+    ['/local-first-calendar/', [
+      store('local_first_calendar', 'local-first-chrome'),
+      sample('/sample/', 'local-first-sample'),
+      mac('local-first-mac'),
+    ], 'year-view-calendar-apps/index.html'],
   ];
-  for (const [route, expected] of cases) {
+  for (const [route, expected, discovery = 'index.html'] of cases) {
     const article = read(route.slice(1) + 'index.html');
     const url = 'https://yearmap.app' + route;
-    assert.ok(homepage.includes(`href="${route}"`));
+    assert.ok(read(discovery).includes(`href="${route}"`));
     assert.equal(sitemap.split(`<loc>${url}</loc>`).length, 2);
     assert.ok(article.includes(`rel="canonical" href="${url}"`));
     assert.ok(article.includes(`property="og:url" content="${url}"`));
@@ -80,9 +110,9 @@ test('article destinations, metadata, and conversion events use the existing ana
     vm.runInNewContext(read('assets/posthog.js'), context);
 
     const links = [...article.matchAll(/<a\b([^>]+)>(.*?)<\/a>/g)]
-      .filter(([, attrs]) => attrs.includes('class="btn'));
-    assert.equal(links.length, expected.length);
-    for (const [index, [, attrs, textContent]] of links.entries()) {
+      .filter(([, attrs]) => /href="(?:https:\/\/chromewebstore\.google\.com\/|\/mac\/)|data-analytics-event="sample_calendar_cta_clicked"/.test(attrs));
+    assert.equal(links.length, expected.length, route);
+    for (const [index, [, attrs, content]] of links.entries()) {
       const [event, destination, linkLocation, external] = expected[index];
       const href = /href="([^"]+)"/.exec(attrs)[1].replace(/&amp;/g, '&');
       if (destination instanceof RegExp) assert.match(href, destination);
@@ -93,7 +123,7 @@ test('article destinations, metadata, and conversion events use the existing ana
           analyticsLocation: /data-analytics-location="([^"]+)"/.exec(attrs)?.[1],
         },
         getAttribute: () => href,
-        textContent,
+        textContent: content.replace(/<[^>]*>/g, ''),
       };
       listeners.click({ target: { closest: () => link } });
       const [phEvent, phProps] = posthog.at(-1);
@@ -105,4 +135,35 @@ test('article destinations, metadata, and conversion events use the existing ana
       assert.doesNotMatch(JSON.stringify([phProps, gaProps]), /#|ym1\./);
     }
   }
+});
+
+test('the PTO calculator counts all employer holiday combinations and updates requested dates', () => {
+  const inputs = Array.from({ length: 5 }, (_, index) => ({ checked: index < 4 }));
+  const rows = Array.from({ length: 4 }, () => ({ cells: [{}, {}, {}] }));
+  const cost = {};
+  const listeners = {};
+  const planner = {
+    hidden: true,
+    querySelectorAll: () => inputs,
+    addEventListener: (name, callback) => { listeners[name] = callback; },
+  };
+  const nodes = { '#planner': planner, '#trips': { rows }, '#cost': cost };
+  vm.runInNewContext(read('2027-pto-planner/planner.js'), {
+    document: { querySelector: selector => nodes[selector] },
+    window: { addEventListener: (name, callback) => { listeners[name] = callback; } },
+  });
+
+  assert.equal(planner.hidden, false);
+  assert.equal(cost.textContent, '10 PTO days');
+  assert.equal(rows[0].cells[1].textContent, 'June 1–4');
+  for (let mask = 0; mask < 32; mask += 1) {
+    inputs.forEach((input, index) => { input.checked = Boolean(mask & (1 << index)); });
+    listeners.change();
+    const paidDays = inputs.filter(input => input.checked).length;
+    assert.equal(cost.textContent, `${14 - paidDays} PTO days`);
+  }
+  assert.equal(rows[3].cells[1].textContent, 'None');
+  inputs[3].checked = false;
+  listeners.pageshow();
+  assert.equal(rows[3].cells[1].textContent, 'Nov 25');
 });

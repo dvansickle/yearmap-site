@@ -30,6 +30,7 @@ p{margin:0 0 16px}
 .note{margin:12px 0 0}
 .callout{background:var(--surface);border-left:3px solid var(--accent);padding:14px 18px;margin:20px 0 0}
 figure{margin:0}
+.detail-figure{max-width:480px;margin:20px 0}
 .product{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 figcaption{margin-top:10px}
 table{width:100%;border-collapse:collapse;margin:12px 0 16px}

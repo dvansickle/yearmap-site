@@ -73,7 +73,31 @@ All 20 tests passed with `node --test`, and `git diff --check` passed. Local HTT
 
 The stargazing screenshot and example script use versioned URLs to avoid stale CDN responses during rollout.
 
+## Phase 4
+
+- [x] Reconcile the saved guides from `codex/phase-4-planning-guides`. Keep `/2027-pto-planner/` and its holiday calculator, add an explicit school-break workflow, and keep the original Apple Calendar year-view walkthrough at `/apple-calendar-year-view/`. Both use the Phase 3 article stylesheet, with a small shared stylesheet for form controls and shortcut labels. [OPM holiday schedule](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/)
+- [x] Add the ICS walkthrough to `/apple-calendar-year-view/#ics`. Show the Chrome export control and category selection, then explain how to import the file into Apple Calendar or Google Calendar. [Apple Calendar import steps](https://support.apple.com/guide/calendar/icl1023/mac), [Google Calendar import steps](https://support.google.com/calendar/answer/37118)
+- [x] Add `/calendar-day-totals/` with a unique-day example, the actual Range details screenshot, and links to the project guide and both versions of its read-only sample.
+- [x] Add `/local-first-calendar/` as a founder article about no-account planning, Chrome storage and optional sync, opt-in extension analytics, local exports, and snapshot sharing. Link to the privacy policy and upcoming Mac app.
+- [x] Give all four public pages self-referencing canonicals, matching `og:url` values, and one sitemap entry each. Restore the two saved guides’ homepage footer links. The Phase 3 stargazing guide links to the PTO planner, and the Phase 3 app comparison links to the Apple/ICS, day-totals and local-first guides. Each Phase 4 guide links back to its related Phase 3 article.
+- [x] Give the PTO calculator its own title, main heading, and calculator-specific link text. It answers which days to request around paid holidays and school breaks. The vacation planner keeps its annual planning title and explains how to compare dates in color lanes. Each page links to the other with anchor text that describes the next task.
+
+### Phase 4 CTA analytics
+
+The Chrome Web Store links use `chrome_store_cta_clicked`, sample links use `sample_calendar_cta_clicked`, and internal Mac links use `mac_waitlist_form_clicked` with `is_external=false`. The outbound Tally links remain on `/mac/`. All CTA locations below go to both PostHog and GA.
+
+| Article | Chrome location / campaign | Sample locations | Mac location |
+| --- | --- | --- | --- |
+| PTO and school breaks | `pto-final` / `pto_2027` | `pto-final` | `pto-mac` |
+| Apple Calendar and ICS | `apple-year-chrome` / `apple_calendar_guide` | `apple-year-example`, `apple-year-caption`, `apple-year-final` | `apple-year-final` |
+| Sidebar day totals | `day-totals-chrome` / `calendar_day_totals` | `day-totals-hero`, `day-totals-revised` | `day-totals-mac` |
+| Local-first founder post | `local-first-chrome` / `local_first_calendar` | `local-first-sample` | `local-first-mac` |
+
+### Phase 4 verification
+
+All 21 tests passed with `node --test`, including each Phase 4 CTA’s event name and properties for both providers and the calculator’s 32 holiday combinations. `git diff --check` passed. Local HTTP checks in headless Chrome at 1440 × 900 and 390 × 844 covered all four pages, layout, images, metadata, section navigation, calculator updates, and the sample and Mac CTA paths. The original and revised project samples showed the expected day totals. The ICS walkthrough was checked against the app controls and vendor instructions.
+
 ## Pending memo items
 
-- [ ] Phase 4. Publish the PTO and school-break planning, sidebar day totals, and local-first articles. The memo also proposes an ICS export tutorial.
+- [ ] Publish Phase 4 and verify all four live pages and sitemap entries.
 - [ ] Phase 5. Review Search Console at 30, 60, and 90 days after release. Use the memo’s reported vacation baseline of 3 clicks / 492 impressions (0.61% CTR, 16.52 average position) and project baseline of 2 clicks / 205 impressions (0.98% CTR, 7.54 average position) as pre-release reference points. Track non-branded clicks, impressions, CTR, and average position, plus store clicks and Mac waitlist signups once the relevant paths are live.

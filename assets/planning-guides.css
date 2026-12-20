@@ -1,0 +1,5 @@
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-width:0}
+legend{font-weight:650}
+fieldset label{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}
+fieldset input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+kbd{white-space:nowrap;padding:2px 6px;border:1px solid var(--line);border-radius:5px}

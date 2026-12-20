@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why I Built a Year Planner With No Account Required | YearMap</title>
+  <meta name="description" content="YearMap’s founder explains why the year planner starts without an account and how it handles local storage, optional sync and analytics, sharing, and ICS export.">
+  <link rel="canonical" href="https://yearmap.app/local-first-calendar/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why I Built a Year Planner With No Account Required | YearMap">
+  <meta property="og:description" content="YearMap’s founder explains why the year planner starts without an account and how it handles local storage, optional sync and analytics, sharing, and ICS export.">
+  <meta property="og:url" content="https://yearmap.app/local-first-calendar/">
+  <meta property="og:image" content="https://yearmap.app/assets/yearmap_full.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/articles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-290HM1TX70"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-290HM1TX70');
+  </script>
+  <script defer src="/assets/posthog.js"></script>
+</head>
+<body data-analytics-page="local-first-calendar">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-wrap site-nav" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="YearMap home"><img src="/assets/icon48.png" width="32" height="32" alt="">YearMap</a>
+      <div class="jump-links"><a href="#storage">Data storage</a><a href="#sharing">Sharing and export</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero" data-analytics-section="local-first-hero">
+        <div class="article-wrap">
+          <h1>Why I built a year planner with no account required</h1>
+          <p class="note">By David Van Sickle, founder of YearMap</p>
+          <p class="lead">I built YearMap around a small task: put a few dates on a calendar and see how they fit across twelve months. I wanted the first step to be opening the calendar and marking a range.</p>
+        </div>
+      </header>
+      <div class="article-wrap">
+        <section class="section" id="storage" data-analytics-section="local-first-storage">
+          <h2>Start planning without a YearMap account</h2>
+          <p>Tentative plans can include trips you haven’t booked, dates you’re holding for a client, and notes you wrote just for yourself. The Chrome extension saves that plan in Chrome storage. If you use Chrome profile sync, you can optionally sync the plan through Chrome. YearMap has no separate account or calendar service to sign into.</p>
+          <p>I kept the calendar usable with extension analytics off. The extension starts with usage analytics disabled. If you opt in, it sends four signals about adoption and use, such as creating a first range or copying a share link. It leaves calendar dates, notes, and shared-link contents out of those signals.</p>
+          <p>The website uses Google Analytics and PostHog for site interactions such as clicks on download links. That’s separate from the extension’s optional analytics. See the <a href="/privacy/">YearMap privacy policy</a> for the full details.</p>
+        </section>
+        <section class="section" id="sharing" data-analytics-section="local-first-sharing">
+          <h2>Choose what leaves your calendar</h2>
+          <p>When I’m considering dates, I want to share only what someone else needs to make a decision. A YearMap share link lets you pick which categories to include and whether to include notes. Anyone with the link can read that snapshot, and later edits to your plan leave the shared copy as it was.</p>
+          <p>The Chrome extension creates ICS files locally in your browser. Import a file into Apple Calendar or Google Calendar when you want confirmed dates alongside appointments. Imported events are separate copies. For a backup you can restore in YearMap, use the JSON export. The <a href="/apple-calendar-year-view/">ICS walkthrough</a> shows where to find both options.</p>
+          <figure class="detail-figure">
+            <img class="product" src="/assets/yearmap-settings.png" width="1204" height="1340" loading="lazy" alt="YearMap Settings shows separate export controls for calendar events (ICS) and calendar data (JSON).">
+            <figcaption>Calendar export and data backup are separate controls in YearMap Settings.</figcaption>
+          </figure>
+        </section>
+        <section class="section" data-analytics-section="local-first-mac">
+          <h2>Bring the same year view to the Mac menu bar</h2>
+          <p>The upcoming Mac app keeps its calendar and notes in local files and can read a YearMap JSON backup. You can keep your browser and Mac plans separate and move a calendar yourself when you need to.</p>
+          <p>The <a href="/year-view-calendar-apps/">year-view app comparison</a> explains how local date-range planning fits alongside calendars built around shared appointments.</p>
+          <div class="actions">
+            <a class="btn" href="https://chromewebstore.google.com/detail/yearmap/mhjlipallhabmljhgibfiadncacficao?utm_source=yearmap_site&amp;utm_medium=landing_page&amp;utm_campaign=local_first_calendar" target="_blank" rel="noopener noreferrer" data-analytics-location="local-first-chrome">Add YearMap to Chrome</a>
+            <a class="btn secondary" href="/sample/" data-analytics-event="sample_calendar_cta_clicked" data-analytics-location="local-first-sample">Explore a read-only sample</a>
+            <a class="btn secondary" href="/mac/" data-analytics-event="mac_waitlist_form_clicked" data-analytics-location="local-first-mac">Explore YearMap for Mac</a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="site-wrap footer-links"><a href="/">YearMap home</a><a href="/privacy/">Privacy policy</a><a href="/support/">Support</a></div></footer>
+</body>
+</html>
