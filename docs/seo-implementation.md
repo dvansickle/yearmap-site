@@ -97,7 +97,10 @@ The Chrome Web Store links use `chrome_store_cta_clicked`, sample links use `sam
 
 All 21 tests passed with `node --test`, including each Phase 4 CTA’s event name and properties for both providers and the calculator’s 32 holiday combinations. `git diff --check` passed. Local HTTP checks in headless Chrome at 1440 × 900 and 390 × 844 covered all four pages, layout, images, metadata, section navigation, calculator updates, and the sample and Mac CTA paths. The original and revised project samples showed the expected day totals. The ICS walkthrough was checked against the app controls and vendor instructions.
 
+- [x] Publish Phase 4. Commit `34f7778` went live December 20, 2026. All four public routes returned HTTP 200 and had one sitemap entry each. The live PTO and vacation pages showed the distinct headings and reciprocal link text.
+- [x] Smoke-test the PTO guide’s store and Mac CTAs. The Chrome Store click sent `chrome_store_cta_clicked` with `link_location=pto-final` and `is_external=true`. The internal click opened `/mac/` and sent `mac_waitlist_form_clicked` with `link_location=pto-mac` and `is_external=false`. GA4 returned HTTP 204 and PostHog returned HTTP 200 for both. The collector responses for the internal link were observed using a new-tab click after the same-tab check confirmed navigation and the tag calls.
+
 ## Pending memo items
 
-- [ ] Publish Phase 4 and verify all four live pages and sitemap entries.
+- [ ] Follow up in GA4 Realtime or DebugView and PostHog Live Events, and run a Tally test submission.
 - [ ] Phase 5. Review Search Console at 30, 60, and 90 days after release. Use the memo’s reported vacation baseline of 3 clicks / 492 impressions (0.61% CTR, 16.52 average position) and project baseline of 2 clicks / 205 impressions (0.98% CTR, 7.54 average position) as pre-release reference points. Track non-branded clicks, impressions, CTR, and average position, plus store clicks and Mac waitlist signups once the relevant paths are live.
