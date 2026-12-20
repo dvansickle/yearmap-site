@@ -38,7 +38,7 @@ test('project variants round-trip with UTF-8 and retain the same commitments', (
   assert.deepEqual(createSnapshot('unexpected'), createSnapshot('original'));
 });
 
-test('all guide sample/store links send safe established events to both providers', () => {
+test('all guide sample, store, and waitlist links send safe established events to both providers', () => {
   const listeners = {}, ph = [], ga = [];
   const context = {
     posthog: { __loaded: true, init() {}, capture: (...args) => ph.push(args) },
@@ -54,13 +54,17 @@ test('all guide sample/store links send safe established events to both provider
   for (const [, attrs, content] of links) {
     const href = /href="([^"]+)"/.exec(attrs)?.[1].replace(/&amp;/g, '&');
     const store = href?.includes('chromewebstore.google.com');
-    if (!store && !href?.startsWith('/project-planner/example/')) continue;
+    const waitlist = href === 'https://tally.so/r/Ge1yWQ';
+    if (!store && !waitlist && !href?.startsWith('/project-planner/example/')) continue;
+    const expectedEvent = waitlist ? 'mac_waitlist_form_clicked' :
+      store ? 'chrome_store_cta_clicked' : 'sample_calendar_cta_clicked';
     count++;
     const location = /data-analytics-location="([^"]+)"/.exec(attrs)?.[1];
+    if (waitlist) assert.equal(location, 'project-mac-waitlist');
     const link = { dataset: { analyticsLocation: location, analyticsEvent: /data-analytics-event="([^"]+)"/.exec(attrs)?.[1] }, textContent: content.replace(/<[^>]*>/g, ''), getAttribute: () => href, closest: () => null };
     listeners.click({ target: { closest: () => link } });
     const [event, props] = ph.at(-1);
-    assert.equal(event, store ? 'chrome_store_cta_clicked' : 'sample_calendar_cta_clicked');
+    assert.equal(event, expectedEvent);
     assert.equal(props.link_location, location);
     assert.equal(props.href, href);
     const [kind, gaEvent, gaProps] = ga.at(-1);
@@ -69,6 +73,6 @@ test('all guide sample/store links send safe established events to both provider
     assert.equal(gaProps.page_location, 'https://yearmap.app/project-planner/');
     assert.doesNotMatch(JSON.stringify([props, gaProps]), /ym1\.|#|Atlas brand project|2027|snapshot|note/);
   }
-  assert.equal(count, 8);
+  assert.equal(count, 10);
   assert.doesNotMatch(read('project-planner/example/index.html'), /posthog|gtag|analytics\.js/);
 });

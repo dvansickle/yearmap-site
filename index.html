@@ -606,6 +606,8 @@
     h1{font-size:60px;line-height:1.05;text-wrap:balance}
     .lead{font-size:20px;line-height:1.4}
     .hero-note{font-size:14px;line-height:1.5}
+    .cta-row .hero-note{flex-basis:100%;margin:0}
+    @media(min-width:681px){.cta-row .hero-note{order:1}}
     .sample-note{font-size:14px;color:var(--muted);margin:12px 0 0}
     .hero-proof{font-size:14px;color:var(--muted);margin:24px 0 0;max-width:480px}
     .hero-proof cite{display:block;font-style:normal;margin-top:8px;font-size:12px}
@@ -650,12 +652,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "YearMap",
-    "applicationCategory": "BrowserExtension",
-    "operatingSystem": "Chrome",
+    "@id": "https://yearmap.app/#chrome-app",
+    "name": "YearMap for Chrome",
+    "applicationCategory": "ProductivityApplication",
+    "softwareRequirements": "Requires Google Chrome on a computer",
     "url": "https://yearmap.app/",
     "downloadUrl": "https://chromewebstore.google.com/detail/yearmap/mhjlipallhabmljhgibfiadncacficao",
-    "description": "Neatnik‑style year‑at‑a‑glance calendar in your new tab with layered category lanes, notes, read-only sharing, and local ICS export.",
+    "description": "Year-at-a-glance calendar for Chrome with layered category lanes, notes, read-only sharing, and local ICS export.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "publisher": {"@type":"Organization","name":"YearMap"},
     "featureList": [
@@ -699,10 +702,10 @@
           <p class="lead">See trips, school breaks, and work plans together in one year view. Drag across dates and use color to spot overlaps.</p>
           <div class="cta-row">
             <a class="btn" href="https://chromewebstore.google.com/detail/yearmap/mhjlipallhabmljhgibfiadncacficao?utm_source=yearmap_site&utm_medium=landing_page&utm_campaign=website_cta" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+            <p class="hero-note">Free · No account required. Open from the extension icon. YearMap also replaces Chrome’s new-tab page when it controls that page.</p>
             <a class="btn secondary" data-analytics-event="sample_calendar_cta_clicked" data-analytics-location="hero" href="/sample/">View sample calendar</a>
           </div>
-          <p class="hero-note">Free · No account required. For Chrome on a computer. Opens in your new tab, or from the extension icon. <a href="#mac"><u>Prefer the Mac menu bar?</u></a></p>
-          <p class="sample-note">The sample is read-only. Install YearMap to make your own plans.</p>
+          <p class="sample-note">The sample is read-only. Install YearMap to make your own plans. <a href="#mac"><u>Prefer the Mac menu bar?</u></a></p>
           <blockquote class="hero-proof">“Being able to see both at once on one screen is the thing I didn't know I needed.”<cite>Priya R., on work travel and school breaks</cite></blockquote>
         </div>
         <figure class="hero-product">
@@ -768,7 +771,7 @@
         <div>
           <p class="eyebrow">YearMap for Mac · Concept preview</p>
           <h2 id="mac-title">Your year in the menu bar.</h2>
-          <p class="section-intro">Check a trip against school breaks while you’re writing an email. We’re planning a Mac app that puts all twelve months one click away, wherever you’re working. Keep your new tab just the way you like it.</p>
+          <p class="section-intro">We’re building a Mac app that puts all twelve months one click away, so you can check a trip against school breaks right from the menu bar.</p>
           <p><strong>7-day free trial</strong> · One-time purchase<br>$4.99 for the first 30 days after launch, then $7.99.</p>
           <a class="btn" data-analytics-event="mac_waitlist_form_clicked" href="https://tally.so/r/Ge1yWQ" target="_blank" rel="noopener noreferrer">Join the waitlist</a>
           <p class="hero-note">We’ll email you at launch. You can also opt in to beta testing on the Tally form.</p>
@@ -998,7 +1001,7 @@
         <h2>FAQ</h2>
         <div class="faq-grid">
           <details><summary>Can I use YearMap on my phone?</summary><p>Creating and editing plans requires the extension in Chrome on a computer. Chrome on phones does not run the extension. You can open the read-only sample and shared calendar links in your phone’s browser.</p></details>
-          <details><summary>Does it replace my new tab?</summary><p>Yes. YearMap opens when you create a new Chrome tab while the extension is enabled. You can also open the calendar in a regular tab from the extension icon.</p></details>
+          <details><summary>Does it replace my new tab?</summary><p>Yes. YearMap opens in new tabs when it controls Chrome’s new-tab page. You can also open the calendar in a regular tab from the extension icon.</p></details>
           <details><summary>Is it free? Do I need an account?</summary><p>YearMap is free and requires no account. You can organize plans with up to five color categories.</p></details>
           <details><summary>Does it connect to Google or Apple Calendar?</summary><p>You can export your ranges as an ICS file for Google Calendar, Apple Calendar, or another calendar app. Export is a file download, not a live calendar connection.</p></details>
           <details><summary>Where is my calendar stored?</summary><p>Your calendar content stays in Chrome storage, with optional sync across your devices. Extension usage analytics are off unless you choose to allow them.</p></details>
