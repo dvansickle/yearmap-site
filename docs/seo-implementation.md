@@ -71,6 +71,8 @@ The store CTA uses `utm_campaign=year_view_calendar_apps`. The two Mac CTAs are 
 
 All 20 tests passed with `node --test`, and `git diff --check` passed. Local HTTP checks in headless Chrome at 1440 × 900 and 390 × 844 covered homepage discovery, tables and images, section navigation, the Chrome Store destination, Mac CTA navigation, and both stargazing CTAs into the read-only viewer.
 
+The stargazing screenshot and example script use versioned URLs to avoid stale CDN responses during rollout.
+
 ## Pending memo items
 
 - [ ] Phase 4. Publish the PTO and school-break planning, sidebar day totals, and local-first articles. The memo also proposes an ICS export tutorial.
